@@ -468,6 +468,16 @@ const worlds = [
       "IT",
       "Lunade OS"
     ]
+  },
+  {
+    name: 'Diijang',
+    jp: 'ディーヤング（学日）',
+    type: 'project',
+    category: 'IT / ブラウザ',
+    status: 'blue',
+    summary: 'モンサンパス製のブラウザ。恒宮紗で検索し、東暦2045年のニュース・通販・記号百科などを閲覧できます。',
+    url: 'https://ec2045.github.io/diijang/',
+    tags: ['東暦インターネット', 'ブラウザ', '恒宮紗', 'dhí ján']
   }
 ];
 

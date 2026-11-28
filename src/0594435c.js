@@ -478,6 +478,16 @@ const worlds = [
     summary: 'モンサンパス製のブラウザ。恒宮紗で検索し、東暦2045年のニュース・通販・記号百科などを閲覧できます。',
     url: 'https://ec2045.github.io/diijang/',
     tags: ['東暦インターネット', 'ブラウザ', '恒宮紗', 'dhí ján']
+  },
+  {
+    name: 'Toreki Music',
+    jp: '東暦音楽',
+    type: 'project',
+    category: '文化 / 音楽',
+    status: 'green',
+    summary: 'ハフターブを使う東暦の記譜法を学び、楽譜エディターで曲を作って再生できます。',
+    url: 'https://ec2045.github.io/torekimusic/',
+    tags: ['音楽', '楽譜', 'ハフターブ']
   }
 ];
 

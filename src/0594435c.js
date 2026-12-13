@@ -12,6 +12,15 @@ const worlds = [
     tags: ['記号', '辞典', 'アーカイブ']
   },
   {
+    name:'Torepedia',
+    jp:"東暦用語辞典",
+    type:'archive',
+    category:'用語 / アーカイブ',
+    status:'green',
+    summary:'東暦の用語をまとめた辞典です。',
+    url:'https://toreki.kgar.f5.si/torepedia/',
+    tags:['用語','辞典','アーカイブ']
+  {
     name: 'USSO',
     jp: '世界記号統一団体',
     type: 'organization',

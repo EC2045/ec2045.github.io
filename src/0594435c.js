@@ -20,6 +20,7 @@ const worlds = [
     summary:'東暦の用語をまとめた辞典です。',
     url:'https://toreki.kgar.f5.si/torepedia/',
     tags:['用語','辞典','アーカイブ']
+  },
   {
     name: 'USSO',
     jp: '世界記号統一団体',

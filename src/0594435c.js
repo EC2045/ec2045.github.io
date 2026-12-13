@@ -602,5 +602,7 @@ if (document.readyState === 'complete') hideLoader();
 else window.addEventListener('load', hideLoader, { once: true });
 
 
-})().catch(error => console.error("[portal-i18n]", error));
+})().catch(error => {console.error("[portal-i18n]"
+                                   const hideLoader = () => setTimeout(() => loader.classList.add('hide'), 900);
+                                   }, error));
 

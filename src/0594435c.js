@@ -601,8 +601,11 @@ const hideLoader = () => setTimeout(() => loader.classList.add('hide'), 900);
 if (document.readyState === 'complete') hideLoader();
 else window.addEventListener('load', hideLoader, { once: true });
 
+})().catch(error => {
+  console.error("[portal-i18n]", error);
 
-})().catch(error => {console.error("[portal-i18n]"
-                                   const hideLoader = () => setTimeout(() => loader.classList.add('hide'), 900);
-                                   });
-
+  const loader = document.getElementById('loader');
+  if (loader) {
+    loader.classList.add('hide');
+  }
+});

@@ -261,6 +261,16 @@ const worlds = [
     url: 'https://ec2045.github.io/murinsu/',
     tags: ['問い', '企業', '哲学']
   },
+    {
+    name: 'YaRapaSh',
+    jp: '株式会社ムリンス',
+    type: 'organization',
+    category: '企業 / 答え',
+    status: 'answer',
+    summary: '問いより先に答えを重視する企業体。',
+    url: 'https://toreki.kgar.f5.si/YaRapaSh/',
+    tags: ['答え', '企業', '哲学']
+  },
   {
     name: 'Antagonistic Inquiry Cards',
     jp: '問いを作るケードゲーム',

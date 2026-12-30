@@ -572,11 +572,17 @@ function readPreference() {
   try { return localStorage.getItem(preferenceKey); } catch { return null; }
 }
 function browserLanguage() {
-  return (navigator.languages || [navigator.language]).map(value => value.toLowerCase().split('-')[0]).find(value => ['ja', 'en'].includes(value)) || 'ja';
+  for (const preference of navigator.languages || [navigator.language]) {
+      const locale = String(preference).toLowerCase();
+      const base = locale.split('-')[0];
+      const key = base === 'zh' ? (/^zh-(?:hant|tw|hk|mo)(?:-|$)/.test(locale) ? 'zh-Hant' : 'zh-Hans') : base;
+      if (localeData.languages.includes(key)) return key;
+    }
+    return 'ja';
 }
-function text(key) { return localeData.static[key][language]; }
+function text(key) { return localeData.static[key]?.[language] ?? localeData.static[key]?.en ?? localeData.static[key]?.ja ?? key; }
 function localise(world, lang = language) {
-  return lang === 'en' ? { ...world, ...localeData.cards[world.name] } : world;
+  return lang === 'ja' ? world : { ...world, ...localeData.cards[lang]?.[world.name] };
 }
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, character => ({
@@ -588,10 +594,9 @@ function render() {
   const type = filter.value;
   const list = worlds.filter(world => {
     if (world.name === "Symbolencyclopedia") return true; // Permanently featured destination.
-    // Search both languages so a query remains useful after changing the display.
-    const english = localise(world, 'en');
-    const haystack = [world.name, world.jp, world.category, world.summary, ...world.tags,
-      english.jp, english.category, english.summary, ...english.tags].join(' ').toLocaleLowerCase(language);
+    const searchable = [...new Set([language, 'ja', 'en'])].map(code => localise(world, code));
+    const haystack = [world.name, ...searchable.flatMap(entry => [entry.jp, entry.category, entry.summary, ...entry.tags])]
+      .join(' ').toLocaleLowerCase(language);
     return (!query || haystack.includes(query)) && (type === 'all' || world.type === type);
   });
   const collator = new Intl.Collator(language, { sensitivity: 'base' });
@@ -619,12 +624,14 @@ function render() {
   }).join('') : `<p class="empty-results">${text('empty')}</p>`;
   count.textContent = language === 'en'
     ? `${list.length} ${list.length === 1 ? 'destination' : 'destinations'} shown`
-    : `${list.length} 件表示`;
+    : language === 'ja' ? `${list.length} 件表示`
+      : text('resultCount').replace('{count}', new Intl.NumberFormat(language).format(list.length));
   connectionCount.textContent = worlds.length;
 }
 function applyLanguage(choice) {
   language = choice === 'auto' ? browserLanguage() : choice;
   document.documentElement.lang = language;
+  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-i18n]').forEach(element => {
     element.textContent = text(element.dataset.i18n);
   });
@@ -636,8 +643,8 @@ function applyLanguage(choice) {
 }
 const urlChoice = new URL(location.href).searchParams.get('lang');
 const savedChoice = readPreference();
-languageSelect.value = ['ja', 'en', 'auto'].includes(urlChoice) ? urlChoice
-  : ['ja', 'en', 'auto'].includes(savedChoice) ? savedChoice : 'auto';
+languageSelect.value = [...localeData.languages, 'auto'].includes(urlChoice) ? urlChoice
+  : [...localeData.languages, 'auto'].includes(savedChoice) ? savedChoice : 'auto';
 applyLanguage(languageSelect.value);
 languageSelect.addEventListener('change', () => {
   const choice = languageSelect.value;

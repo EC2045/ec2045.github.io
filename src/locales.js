@@ -1,6 +1,7 @@
 window.PORTAL_LOCALES_READY = (async () => {
   const base = new URL('../lang/', document.currentScript.src);
-  const output = {static:{}, cards:{}};
+  const languages = ['ja', ...["en", "ar", "zh-Hans", "zh-Hant", "ko", "es", "eo"]];
+  const output = {static:{}, cards:{}, languages};
   function parse(source) {
     const data = Object.create(null);
     const decode = value => value.replace(/\\([\\nrt=])/g, (_, c) => ({n:'\n',r:'\r',t:'\t'}[c] ?? c));
@@ -13,12 +14,15 @@ window.PORTAL_LOCALES_READY = (async () => {
     }
     return data;
   }
-  await Promise.all(['ja','en'].map(async language => {
-    const response = await fetch(new URL(language+'.lang?v=20261230-zad',base));
-    if(!response.ok) throw new Error('Could not load '+language+'.lang');
+  await Promise.all(languages.map(async language => {
+    const response = await fetch(new URL(language+'.lang?v=20261230-locales',base));
+    if (!response.ok) {
+      if (language === 'ja' || language === 'en') throw new Error('Could not load ' + language + '.lang');
+      return;
+    }
     for(const [key,value] of Object.entries(parse(await response.text()))) {
       if(key.startsWith('static.')) (output.static[key.slice(7)] ||= {})[language] = value;
-      else if(key.startsWith('cards.')) output.cards[key.slice(6)] = JSON.parse(value);
+      else if(key.startsWith('cards.')) (output.cards[language] ||= {})[key.slice(6)] = JSON.parse(value);
     }
   }));
   window.PORTAL_LOCALES=output;

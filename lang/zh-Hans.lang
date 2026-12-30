@@ -119,5 +119,5 @@ cards.Toreki Music={"jp":"东历音乐","category":"文化/音乐","summary":"�
 cards.Toreki Mathematics={"jp":"东历数学","category":"教育/数学","summary":"Waon Jinkoku的学习室：1-6年级的二维数字、旋转和tasuki，以及初中2年级的ZAD。","tags":["数学","算术","教育","二维数","扎德"]}
 cards.ZAD={"jp":"东历数学·初二","category":"教育/数学","summary":"探索除以零作为不同级别之间的移动：eta、分层数字、返回运算、倒数图和 12 个练习题。","tags":["数学","扎德","除以零","埃塔","初中","层数"]}
 static.resultCount=显示 {count} 个站点
-cards.YaRapaSh={"jp":"YaRapaSh","summary":"先把答案付诸实践，再根据实际结果检验理由的企业。","category":"企业 / 答案","tags":["答案","企业","理念"]}
+cards.YaRapaSh={"jp":"亚拉帕什","summary":"先把答案付诸实践，再根据实际结果检验理由的企业。","category":"企业 / 答案","tags":["答案","企业","理念"]}
 cards.R.N Portfolio={"jp":"R.N 官方作品集","summary":"R.N 与 T.S. 的思路相反：先给出答案，再提出问题。","category":"人物 / 作品集","tags":["作品集","元叙事","作品"]}

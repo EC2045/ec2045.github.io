@@ -527,7 +527,7 @@ const worlds = [
     "category": "教育 / 数学",
     "status": "green",
     "summary": "和温陣国の算数・数学学習室。小1〜6の二次元数、回転、襷と、中2のZADを学べます。",
-    "url": "https://toreki.tasrva.xyz/torekimath/",
+    "url": "https://ec2045.github.io/torekimath/",
     "tags": [
       "数学",
       "算数",
@@ -543,7 +543,7 @@ const worlds = [
     "category": "教育 / 数学",
     "status": "green",
     "summary": "0除算を階層移動として学ぶ中2教材。η、階層数、返還演算、反比例の実験と12問の練習問題。",
-    "url": "https://toreki.tasrva.xyz/torekimath/zad/",
+    "url": "https://ec2045.github.io/torekimath/zad/",
     "tags": [
       "数学",
       "ZAD",

@@ -519,6 +519,39 @@ const worlds = [
     summary: 'ハフターブを使う東暦の記譜法を学び、楽譜エディターで曲を作って再生できます。',
     url: 'https://ec2045.github.io/torekimusic/',
     tags: ['音楽', '楽譜', 'ハフターブ']
+  },
+  {
+    "name": "Toreki Mathematics",
+    "jp": "東暦数学",
+    "type": "project",
+    "category": "教育 / 数学",
+    "status": "green",
+    "summary": "和温陣国の算数・数学学習室。小1〜6の二次元数、回転、襷と、中2のZADを学べます。",
+    "url": "https://toreki.tasrva.xyz/torekimath/",
+    "tags": [
+      "数学",
+      "算数",
+      "教育",
+      "二次元数",
+      "ZAD"
+    ]
+  },
+  {
+    "name": "ZAD",
+    "jp": "東暦数学 中学2年・ZAD",
+    "type": "project",
+    "category": "教育 / 数学",
+    "status": "green",
+    "summary": "0除算を階層移動として学ぶ中2教材。η、階層数、返還演算、反比例の実験と12問の練習問題。",
+    "url": "https://toreki.tasrva.xyz/torekimath/zad/",
+    "tags": [
+      "数学",
+      "ZAD",
+      "0除算",
+      "η",
+      "中学2年",
+      "階層数"
+    ]
   }
 ];
 

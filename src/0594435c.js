@@ -263,7 +263,7 @@ const worlds = [
   },
     {
     name: 'YaRapaSh',
-    jp: '株式会社ムリンス',
+    jp: 'YaRapaSh',
     type: 'organization',
     category: '企業 / 答え',
     status: 'answer',

@@ -119,3 +119,5 @@ cards.Toreki Music={"jp":"이스트 캘린더 음악","category":"문화 / 음�
 cards.Toreki Mathematics={"jp":"동쪽 달력 수학","category":"교육 / 수학","summary":"Waon Jinkoku의 학습실: 1~6학년을 위한 2차원 숫자, 회전 및 tasuki, 중학교 2학년을 위한 ZAD.","tags":["수학","산술","교육","2차원 숫자","ZAD"]}
 cards.ZAD={"jp":"동역학 수학 · 중학교 2학년","category":"교육 / 수학","summary":"에타, 계층화된 숫자, 반환 연산, 역 그래프 및 12개의 연습 문제 등 레벨 간 이동으로 0으로 나누기를 살펴보세요.","tags":["수학","ZAD","0으로 나누기","에타","중학교","레이어"]}
 static.resultCount=사이트 {count}개 표시
+cards.YaRapaSh={"jp":"YaRapaSh","summary":"답을 먼저 실행에 옮기고, 실제 결과를 바탕으로 그 이유를 검증하는 기업입니다.","category":"기업 / 답","tags":["답","기업","철학"]}
+cards.R.N Portfolio={"jp":"R.N 공식 포트폴리오","summary":"R.N은 T.S.와 정반대의 방식을 택합니다. 답을 먼저 내고 질문은 나중에 던집니다.","category":"인물 / 작품집","tags":["포트폴리오","메타","작품"]}
